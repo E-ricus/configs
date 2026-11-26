@@ -74,7 +74,7 @@ symlink.conf        symlink mapping for non-nix configs
 - A feature defines `flake.modules.nixos.<name>` and/or `flake.modules.homeManager.<name>`.
 - A host is `flake.nixosConfigurations.<host>`, which lists the nixos modules it wants.
 - `users/ericus.nix` lists the home-manager modules for the user.
-- `alacritty` and `tmux` are built with [nix-wrapper-modules](https://birdeehub.github.io/nix-wrapper-modules/) for standalone use.
+- Alacritty and tmux are configured through Home Manager; tmux's additional bindings live in `nix/modules/programs/tmux/tmux.conf`.
 
 ## Symlinked configs
 

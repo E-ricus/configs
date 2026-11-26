@@ -37,12 +37,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Wrapper modules — bake config into packages for portable derivations
-    wrapper-modules = {
-      url = "github:BirdeeHub/nix-wrapper-modules";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     # Claude Desktop for Linux.
     claude-desktop = {
       url = "github:aaddrick/claude-desktop-debian";

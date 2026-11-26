@@ -1,19 +1,13 @@
-# Tmux — wrapped with plugins and config baked in.
-# Run standalone: nix run .#tmux
-{
-  self,
-  inputs,
-  ...
-}: {
-  perSystem = {pkgs, ...}: {
-    packages.tmux = inputs.wrapper-modules.wrappers.tmux.wrap {
-      inherit pkgs;
-      plugins = [pkgs.tmuxPlugins.yank];
-      configAfter = builtins.readFile ./tmux.conf;
-    };
-  };
-
+# Tmux with yank and the shared configuration.
+{...}: {
   flake.modules.homeManager.tmux = {pkgs, ...}: {
-    home.packages = [self.packages.${pkgs.stdenv.hostPlatform.system}.tmux];
+    programs.tmux = {
+      enable = true;
+      plugins = [{
+        plugin = pkgs.tmuxPlugins.yank;
+        extraConfig = "set -g @yank_action 'copy-pipe'";
+      }];
+      extraConfig = builtins.readFile ./tmux.conf;
+    };
   };
 }

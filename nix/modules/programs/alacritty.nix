@@ -1,13 +1,8 @@
-# Alacritty terminal emulator — wrapped with baked-in config.
-# Run standalone: nix run .#alacritty
-{
-  self,
-  inputs,
-  ...
-}: {
-  perSystem = {pkgs, ...}: {
-    packages.alacritty = inputs.wrapper-modules.wrappers.alacritty.wrap {
-      inherit pkgs;
+# Alacritty terminal emulator.
+{...}: {
+  flake.modules.homeManager.alacritty = {
+    programs.alacritty = {
+      enable = true;
       settings = {
         window = {
           option_as_alt = "Both";
@@ -38,9 +33,5 @@
         };
       };
     };
-  };
-
-  flake.modules.homeManager.alacritty = {pkgs, ...}: {
-    home.packages = [self.packages.${pkgs.stdenv.hostPlatform.system}.alacritty];
   };
 }
