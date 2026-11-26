@@ -8,6 +8,7 @@
     import-tree.url = "github:vic/import-tree";
     luciole.url = "github:noctalia-dev/luciole";
     llm-agents.url = "github:numtide/llm-agents.nix";
+    umbriel.url = "github:noctalia-dev/umbriel";
 
     home-manager = {
       url = "github:nix-community/home-manager";

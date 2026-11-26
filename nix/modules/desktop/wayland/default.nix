@@ -63,7 +63,7 @@
       settings = {
         cursor.size = 24;
         keyboard.layout = "us";
-        session.default = "niri";
+        session.default = "Umbriel";
       };
       cursorTheme = {
         name = "Adwaita";

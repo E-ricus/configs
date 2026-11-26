@@ -4,8 +4,9 @@
 # Config is written declaratively as programs.noctalia.settings (a Nix attrset);
 # the module serializes it to ~/.config/noctalia/config.toml and validates it at
 # build time with `noctalia config validate`.
-{...}: {
+{inputs, ...}: {
   flake.modules.homeManager.noctalia = {pkgs, ...}: let
+    umbriel = "${inputs.umbriel.packages.${pkgs.stdenv.hostPlatform.system}.default}/bin/umbriel";
     # Suspend-then-hibernate on battery, plain suspend on AC.
     powerAwareSuspend = pkgs.writeShellScript "power-aware-suspend" ''
       on_battery=$(${pkgs.upower}/bin/upower -d | ${pkgs.gnugrep}/bin/grep -oP 'on-battery:\s+\K\w+')
@@ -181,7 +182,7 @@
 
         # ── Idle ───────────────────────────────────────────────────────
         # v5 models idle as named behaviors. Lock → screen off → suspend,
-        # with screen power handled by niri and a battery-aware suspend.
+        # with compositor-specific screen power and a battery-aware suspend.
         idle = {
           pre_action_fade_seconds = 5.0;
           behavior = {
@@ -193,8 +194,8 @@
             screen-off = {
               enabled = true;
               timeout = 600;
-              command = "${pkgs.niri}/bin/niri msg action power-off-monitors";
-              resume_command = "${pkgs.niri}/bin/niri msg action power-on-monitors";
+              command = "${umbriel} msg dpms-off";
+              resume_command = "${umbriel} msg dpms-on";
             };
             suspend = {
               enabled = true;

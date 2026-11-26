@@ -5,7 +5,7 @@ in {
     # Desktop features with both a NixOS and a home-manager half
     # (each pulls its HM half in via home-manager.sharedModules).
     imports = with nixos; [
-      niri-noctalia
+      umbriel
       linux-desktop
       containers
     ];

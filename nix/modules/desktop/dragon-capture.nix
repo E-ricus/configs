@@ -1,13 +1,11 @@
 # dragon-drop integration for captures.
 #
 {self, ...}: {
-  # ── Scripts exposed as packages (referenced by wrapper.nix + the service) ──
+  # ── Capture watcher ──
   perSystem = {pkgs, ...}: let
     inherit (pkgs) lib;
 
     dragonExe = lib.getExe pkgs.dragon-drop;
-    niriExe = lib.getExe pkgs.niri;
-    jqExe = lib.getExe pkgs.jq;
     inotifyExe = "${pkgs.inotify-tools}/bin/inotifywait";
   in {
     packages = {
@@ -56,26 +54,6 @@
         '';
       };
 
-      # Moves an existing dragon-drop window to the focused workspace without
-      # stealing focus. No-op (silent) when no dragon-drop window exists.
-      dragon-summon = pkgs.writeShellApplication {
-        name = "dragon-summon";
-        runtimeInputs = [pkgs.niri pkgs.jq pkgs.coreutils];
-        text = ''
-          # Most-recently-opened dragon-drop window (highest id), if any.
-          win_id="$(${niriExe} msg -j windows \
-            | ${jqExe} -r '[.[] | select(.app_id == "dragon-drop")] | sort_by(.id) | last | .id // empty')"
-          [ -n "$win_id" ] || exit 0
-
-          # Focused workspace index.
-          ws_idx="$(${niriExe} msg -j workspaces \
-            | ${jqExe} -r '.[] | select(.is_focused == true) | .idx')"
-          [ -n "$ws_idx" ] || exit 0
-
-          ${niriExe} msg action move-window-to-workspace \
-            --window-id "$win_id" --focus false "$ws_idx"
-        '';
-      };
     };
   };
 
