@@ -20,6 +20,7 @@
       gopls
       vtsls
       zls
+      ols
     ];
   };
 

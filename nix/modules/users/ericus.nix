@@ -31,6 +31,7 @@ in {
         nvim
         gram
         langs
+        langs-package-managers
         c3
         llms
         starship
@@ -43,6 +44,7 @@ in {
         theming
         browsers
         aseprite
+        chat
       ];
 
       home.username = "ericus";
