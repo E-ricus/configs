@@ -28,6 +28,7 @@
           mode = "dark";
           source = "builtin";
           builtin = "Kanagawa";
+          templates.builtin_ids = ["gtk3" "gtk4" "ghostty" "luciole"];
         };
 
         # ── Global shell behavior ──────────────────────────────────────
@@ -207,11 +208,7 @@
         };
 
         # ── Plugins ────────────────────────────────────────────────────
-        # v5 fetches plugins from git sources. The official source ships
-        # screen_recorder (used by the bar widget above). The v4 plugins
-        # catwalk, clipper, polkit-agent, privacy-indicator, todo, and
-        # network-manager-vpn have no v5 plugin equivalent — they are either
-        # built into the shell or replaced by built-in widgets.
+        # v5 fetches plugins from git sources.
         plugins = {
           enabled = ["noctalia/screen_recorder" "noctalia/bitwarden" "thaer99ob/default-apps"];
           source = [

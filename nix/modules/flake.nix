@@ -21,8 +21,7 @@
   };
 
   # Same as flake-parts' `flakeModules.modules`, but each module gets a `key`
-  # so importing it from several places (e.g. `wayland` from both niri and
-  # cosmic) only applies it once.
+  # so importing it from several places only applies it once.
   options.flake.modules = lib.mkOption {
     type = lib.types.lazyAttrsOf (lib.types.lazyAttrsOf lib.types.deferredModule);
     default = {};

@@ -56,37 +56,19 @@
     };
   };
 
-  # ReGreet greeter aspect
-  flake.modules.nixos.wayland-regreet = {pkgs, ...}: {
-    services.displayManager.regreet = {
+  # Noctalia Greeter
+  flake.modules.nixos.wayland-noctalia-greeter = {pkgs, ...}: {
+    services.displayManager.noctalia-greeter = {
       enable = true;
-      cageArgs = ["-s" "-d"];
       settings = {
-        GTK.application_prefer_dark_theme = true;
-        appearance.greeting_msg = "Welcome";
-      };
-      theme = {
-        name = "adw-gtk3-dark";
-        package = pkgs.adw-gtk3;
-      };
-      iconTheme = {
-        name = "Papirus-Dark";
-        package = pkgs.papirus-icon-theme;
+        cursor.size = 24;
+        keyboard.layout = "us";
+        session.default = "niri";
       };
       cursorTheme = {
         name = "Adwaita";
         package = pkgs.adwaita-icon-theme;
       };
-      font = {
-        name = "JetBrainsMono Nerd Font";
-        package = pkgs.nerd-fonts.jetbrains-mono;
-        size = 14;
-      };
-      extraCss = builtins.readFile ./regreet-style.css;
-    };
-    systemd.services.greetd.environment = {
-      GTK_USE_PORTAL = "0";
-      GDK_DEBUG = "no-portals";
     };
   };
 }

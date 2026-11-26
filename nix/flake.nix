@@ -6,6 +6,7 @@
 
     flake-parts.url = "github:hercules-ci/flake-parts";
     import-tree.url = "github:vic/import-tree";
+    luciole.url = "github:noctalia-dev/luciole";
 
     home-manager = {
       url = "github:nix-community/home-manager";

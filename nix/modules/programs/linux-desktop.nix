@@ -1,5 +1,5 @@
 # Linux desktop utilities — file managers, media players, etc.
-{config, ...}: {
+{config, inputs, ...}: {
   flake.modules.homeManager.linux-desktop = {pkgs, ...}: let
     # Apps that self-register URL schemes (Claude Desktop, nelly-connector)
     # drop a .desktop into ~/.local/share/applications but never refresh that
@@ -29,9 +29,7 @@
     '';
   in {
     home.packages = with pkgs; [
-      nautilus
       android-file-transfer
-      gvfs
       font-awesome
       btop
       vlc
@@ -68,7 +66,12 @@
   };
   flake.modules.nixos.linux-desktop = {pkgs, ...}: {
     home-manager.sharedModules = [config.flake.modules.homeManager.linux-desktop];
-    environment.systemPackages = [pkgs.appimage-run];
+    environment.systemPackages = [
+      pkgs.appimage-run
+      inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default
+    ];
+    services.gvfs.enable = true;
+    xdg.mime.defaultApplications."inode/directory" = ["dev.noctalia.luciole.desktop"];
     programs.appimage = {
       enable = true;
       binfmt = true;

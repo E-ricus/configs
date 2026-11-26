@@ -7,7 +7,7 @@
       settings = {
         gtk-single-instance = true;
         background-opacity = 0.98;
-        theme = "Catppuccin Mocha";
+        theme = "noctalia";
         macos-option-as-alt = true;
         keybind = [
           "ctrl+a>n=new_window"

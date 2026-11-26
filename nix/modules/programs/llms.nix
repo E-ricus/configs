@@ -1,4 +1,4 @@
-# LLM coding tools for work
+# LLM tools
 {inputs, ...}: {
   flake.modules.homeManager.llms = {pkgs, ...}: {
     home.packages = [
@@ -7,5 +7,7 @@
       # Claude Desktop. FHS variant
       inputs.claude-desktop.packages.${pkgs.stdenv.hostPlatform.system}.claude-desktop-fhs
     ];
+
+    programs.opencode.enable = true;
   };
 }

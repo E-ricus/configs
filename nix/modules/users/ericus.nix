@@ -6,7 +6,6 @@ in {
     # (each pulls its HM half in via home-manager.sharedModules).
     imports = with nixos; [
       niri-noctalia
-      cosmic
       linux-desktop
       containers
     ];

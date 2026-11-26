@@ -135,7 +135,7 @@ in {
           bind = [
             "$mod, Return, exec, $terminal"
             "$mod, F,fullscreen"
-            "$mod, E, exec, nautilus"
+            "$mod, E, exec, luciole"
             "$mod, Q, killactive,"
             "$mod, T, togglefloating"
             "$mod, D, exec, $menu"

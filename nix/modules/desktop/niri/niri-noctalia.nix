@@ -29,7 +29,7 @@ in {
       settings.outputs."eDP-1".scale = config.my.display.scale;
     };
   in {
-    imports = [nixos.wayland nixos.wayland-regreet];
+    imports = [nixos.wayland nixos.wayland-noctalia-greeter];
     home-manager.sharedModules = [
       homeManager.noctalia
       homeManager.dragon-capture
@@ -41,7 +41,9 @@ in {
     services.displayManager.defaultSession = lib.mkDefault "niri";
     xdg.portal = {
       enable = true;
-      extraPortals = [pkgs.xdg-desktop-portal-gnome];
+      # Niri supplies the GNOME and GTK backends for the other interfaces.
+      extraPortals = [inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default];
+      config.niri."org.freedesktop.impl.portal.FileChooser" = ["luciole" "gtk"];
       # Keep xdg-open on the direct desktop-DB path rather than routing
       # every open through the portal's OpenURI chooser.
       #
@@ -67,19 +69,6 @@ in {
       "${noctaliaShell}/bin/noctalia msg session lock";
   in {
     home.packages = [pkgs.hyprlock pkgs.satty];
-
-    # Suppress the NetworkManager applet under niri. It is pulled in by the
-    # COSMIC desktop manager (network-manager-applet ships an XDG autostart
-    # file) and its NotShowIn list covers COSMIC/GNOME/KDE but not niri, so it
-    # would otherwise spawn an unclickable tray icon. Noctalia provides network
-    # status in the bar, so we hide the autostart entry for this user.
-    xdg.configFile."autostart/nm-applet.desktop".text = ''
-      [Desktop Entry]
-      Type=Application
-      Name=NetworkManager Applet
-      Exec=nm-applet
-      Hidden=true
-    '';
 
     # The Noctalia systemd user service is provided by the HM module via
     # programs.noctalia.systemd.enable (set in noctalia.nix). It binds to the

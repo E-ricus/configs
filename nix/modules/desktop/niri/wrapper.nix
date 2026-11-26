@@ -177,7 +177,7 @@
           # File manager
           "Mod+E" = _: {
             props.allow-inhibiting = false;
-            content.spawn = [(lib.getExe pkgs.nautilus)];
+            content.spawn = ["luciole"];
           };
 
           # Floating / tiling
