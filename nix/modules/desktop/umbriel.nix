@@ -105,7 +105,11 @@
           QT_WAYLAND_RECONNECT = "1";
         };
         output."eDP-1".scale = osConfig.my.display.scale;
-        output."Microstep MSI G281UV CC8Q242600211".scale = 1.25;
+        output."Microstep MSI G281UV CC8Q242600211" = {
+          scale = 1.5;
+          # Direct scanout causes failed DRM commits in fullscreen games.
+          direct_scanout = false;
+        };
         layout = {
           mode = "scrolling";
           gap = 8;
