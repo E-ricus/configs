@@ -38,6 +38,7 @@ in {
         zsh
         nushell
         tmux
+        herdr
         ghostty
         alacritty
         theming
