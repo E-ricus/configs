@@ -1,22 +1,27 @@
 # configs
 
-Personal configs. NixOS is managed by a [flake-parts](https://flake.parts) + [import-tree](https://github.com/vic/import-tree) flake in `nix/`; non-nix configs are symlinked.
+Personal configurations. NixOS and Home Manager use a flake-parts + import-tree
+configuration in `nix/`, with inputs pinned by [Tack](https://docs.manic.systems/tack/).
 
-## Install (fresh NixOS)
+## Hosts and installation
 
-1. Boot the NixOS **minimal** ISO and connect to the internet (`nmtui`).
-2. Run the bootstrap installer (disko → nixos-install → passwords):
-   ```bash
-   curl -fsSL https://raw.githubusercontent.com/e-ricus/configs/main/bootstrap/install > install.sh
-   sudo bash install.sh <hostname>   # thinkpad-work | legion-personal
-   ```
-3. Reboot.
+- `legion-personal`: personal laptop.
+- `thinkpad-work`: work laptop, with Disko, TPM2 and Lanzaboote.
+- `work-mac`: inactive placeholder.
 
-## Post-boot
-
-### TPM2 + Secure Boot (hosts with `boot-lanzaboote`)
+Boot a NixOS installer in UEFI mode and connect to the internet. For the
+ThinkPad, verify `diskoConfig.device` in its host configuration matches the
+intended disk, then run:
 
 ```bash
+curl -fsSL https://raw.githubusercontent.com/e-ricus/configs/main/bootstrap/install -o install.sh
+sudo bash install.sh thinkpad-work
+```
+
+## Post-boot
+### TPM2 + Secure Boot (hosts with boot-lanzaboote)
+
+```
 # Auto-unlock LUKS via TPM2
 sudo systemd-cryptenroll --tpm2-device=auto --tpm2-pcrs=0+7 /dev/nvme0n1p2   # your LUKS partition
 # Enable Secure Boot in UEFI, then verify:
@@ -25,61 +30,52 @@ sudo sbctl status
 
 ### Hibernation (btrfs swapfile)
 
-Resume from a swapfile needs its physical offset. With the disko layout the swapfile is `/.swapvol/swapfile`:
+Resume from a swapfile needs its physical offset. With the disko layout the swapfile is /.swapvol/swapfile:
 
-```bash
+```
 sudo btrfs inspect-internal map-swapfile -r /.swapvol/swapfile
 ```
 
-Put the number in the host config (see `nix/modules/hosts/thinkpad-work/default.nix`) and rebuild:
+Put the number in the host config (see nix/modules/hosts/thinkpad-work/default.nix) and rebuild:
 
-```nix
+```
 boot.resumeDevice = "/dev/mapper/crypted";
 boot.kernelParams = ["resume_offset=<number>"];
 ```
 
 Redo this whenever the disk is re-partitioned or the swapfile is recreated.
 
-## Rebuild
-
-```bash
-nos   # sudo nixos-rebuild switch --flake ~/configs/nix#$(hostname)
-nob   # build only
-ngc   # garbage collect
 ```
 
-Home-manager runs as a NixOS module, so one rebuild covers everything.
+## Rebuild and update
+
+```bash
+nos    # build and switch system + Home Manager
+nob    # build without switching
+ngc    # collect old generations
+```
+
+Tack pins and rebuild. Manually:
+
+```bash
+cd ~/configs/nix
+tack look                 # preview updates
+tack update               # update all pins (or name a pin)
+tack tree                 # inspect locked inputs
+tack dedup                # inspect duplicate inputs
+sudo nixos-rebuild switch --flake .#$(hostname)
+```
+
+Tack manages the pins; `nix flake update` does not update them.
 
 ## Layout
 
-```
-bootstrap/          installer script
-nix/
-  flake.nix         inputs
-  modules/          auto-imported flake-parts modules
-    flake.nix       wiring + global defaults (my.display.scale)
-    hosts/          one nixosConfigurations.<host> per host
-    users/          user + its home-manager modules
-    base/ desktop/ programs/ hardware/ services/
-  devshells/        standalone per-language dev shells
-nvim/ helix/ emacs/ gram/ ideavim/   editor configs (symlinked)
-qmk/                keyboard firmware keymaps
-bin/                scripts (~/.local/bin)
-symlink.conf        symlink mapping for non-nix configs
-```
+- `nix/flake.nix`: flake entry point; `nix/.tack/`: input declarations and lock.
+- `nix/modules/`: automatically imported flake-parts modules; `_`-prefixed files
+  are skipped. Hosts select NixOS modules; `users/ericus.nix` selects Home Manager modules.
+- `nix/devshells/`: standalone language development shells.
+- `bootstrap/`: installer scripts; `bin/`: utility scripts.
+- `nvim/`, `helix/`, `emacs/`, `gram/`, `ideavim/`, `qmk/`: non-Nix configs.
 
-## How the flake works
-
-- Every `*.nix` under `nix/modules/` is imported automatically; files prefixed with `_` are skipped.
-- A feature defines `flake.modules.nixos.<name>` and/or `flake.modules.homeManager.<name>`.
-- A host is `flake.nixosConfigurations.<host>`, which lists the nixos modules it wants.
-- `users/ericus.nix` lists the home-manager modules for the user.
-- Alacritty and tmux are configured through Home Manager; tmux's additional bindings live in `nix/modules/programs/tmux/tmux.conf`.
-
-## Symlinked configs
-
-```bash
-cd ~/configs && symlinkmanager link
-```
-
-Targets are defined in `symlink.conf`.
+Link non-Nix configs with `cd ~/configs && symlinkmanager link`; mappings are in
+`symlink.conf`.

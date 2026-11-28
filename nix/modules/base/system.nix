@@ -1,6 +1,6 @@
 # Base system configuration — networking, nix settings, garbage collection.
 # Included by all Linux hosts.
-{...}: {
+{inputs, ...}: {
   flake.modules.nixos.base-system = {pkgs, ...}: {
     # Networking
     networking.networkmanager.enable = true;
@@ -47,7 +47,10 @@
       usbutils
     ];
 
-    programs.tack.enable = true;
+    programs.tack = {
+      enable = true;
+      package = inputs.tack.packages.${pkgs.stdenv.hostPlatform.system}.default;
+    };
 
     # Enable fish shell system-wide
     programs.fish.enable = true;

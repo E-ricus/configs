@@ -35,10 +35,10 @@ def nos [] {
   sudo nixos-rebuild switch --flake $"($nu.home-dir)/configs/nix#(hostname)"
 }
 
-# Update flake inputs + rebuild
+# Update pins + rebuild
 def nosu [] {
   cd $"($nu.home-dir)/configs/nix"
-  nix flake update
+  tack update
   nos
 }
 

@@ -15,7 +15,7 @@
 
         nos = "sudo nixos-rebuild switch --flake ~/configs/nix#$HOST";
         nom = "sudo darwin-rebuild switch --flake ~/configs/nix#$HOST";
-        nosu = "cd ~/configs/nix && nix flake update && sudo nixos-rebuild switch --flake .#$HOST";
+        nosu = "cd ~/configs/nix && tack update && sudo nixos-rebuild switch --flake .#$HOST";
         # Test build without switching
         nob = "sudo nixos-rebuild build --flake ~/configs/nix#$HOST";
         ngc = "sudo nix-collect-garbage --delete-older-than 2d";
