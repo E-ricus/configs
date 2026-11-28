@@ -13,6 +13,7 @@
     # The terminal UI has its own configuration and runtime.
     programs.herdr = {
       enable = true;
+      mutableSettings = true;
       settings.onboarding = false;
     };
   };

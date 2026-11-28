@@ -11,12 +11,10 @@
       stalled-download-timeout = 0;
       # Allow this user to set substituters/keys via CLI flags.
       trusted-users = ["root" "ericus"];
-      # helix.cachix.org — binary cache for the helix (steel fork) build.
-      extra-substituters = [
-        "https://helix.cachix.org"
-      ];
+
+      extra-substituters = ["https://cache.manic.systems"];
       extra-trusted-public-keys = [
-        "helix.cachix.org-1:ejp9KQpR1FBI2onstMQ34yogDm4OgU2ru6lIwPvuCVs="
+        "cache.manic.systems-1:s6OZanN8Us8vRi0jVivP3qlMn0cYHBjBALKrNe5nH8s="
       ];
     };
 
@@ -48,6 +46,8 @@
       fish
       usbutils
     ];
+
+    programs.tack.enable = true;
 
     # Enable fish shell system-wide
     programs.fish.enable = true;

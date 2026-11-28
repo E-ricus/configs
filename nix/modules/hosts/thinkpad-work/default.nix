@@ -17,7 +17,6 @@
       fingerprint
       keyboards-zsa
       keyboards-qmk
-      jetbrains
       virtualization
       windows-vm
       work-tools
