@@ -38,6 +38,7 @@
     osConfig,
     ...
   }: let
+    umbriel = "${inputs.umbriel.packages.${pkgs.stdenv.hostPlatform.system}.default}/bin/umbriel";
     brightness = pkgs.writeShellScript "umbriel-brightness" (builtins.readFile ./wayland/brightness-control.sh);
     screenshot = pkgs.writeShellScript "umbriel-screenshot" ''
       set -eu
@@ -111,6 +112,10 @@
           ELECTRON_OZONE_PLATFORM_HINT = "auto";
           QT_WAYLAND_RECONNECT = "1";
         };
+        events = {
+          lid_close = "${umbriel} msg output-disable eDP-1";
+          lid_open = "${umbriel} msg output-enable eDP-1";
+        };
         output."eDP-1".scale = osConfig.my.display.scale;
         output."Microstep MSI G281UV CC8Q242600211" = {
           scale = 1.5;
@@ -154,8 +159,8 @@
             default_focused = false;
             default_position = {
               x = 20;
-              y = 20;
-              anchor = "bottom_right";
+              y = 15;
+              anchor = "top_right";
             };
           }
         ];
@@ -164,7 +169,7 @@
           // workspaceBinds
           // {
             "Mod+Return" = once "spawn ${lib.getExe pkgs.ghostty}";
-            "Mod+D" = once "spawn noctalia msg panel-toggle launcher";
+            "Mod" = once "spawn noctalia msg panel-toggle launcher";
             "Mod+Shift+D" = once "spawn ${lib.getExe pkgs.fuzzel}";
             "Mod+E" = once "spawn luciole";
             "Mod+Q" = once "window-close";

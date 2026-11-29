@@ -27,9 +27,12 @@
         # ── Theme ──────────────────────────────────────────────────────
         theme = {
           mode = "dark";
-          source = "builtin";
+          source = "community";
           builtin = "Kanagawa";
+          community_palette = "Matecito";
+          wallpaper_scheme = "m3-content";
           templates.builtin_ids = ["gtk3" "gtk4" "ghostty" "luciole"];
+          templates.community_ids = ["opencode" "starship"];
         };
 
         # ── Global shell behavior ──────────────────────────────────────
@@ -140,7 +143,7 @@
 
         # ── Audio ──────────────────────────────────────────────────────
         audio = {
-          enable_overdrive = false;
+          enable_overdrive = true;
           enable_sounds = false;
         };
 
