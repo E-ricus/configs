@@ -33,16 +33,6 @@ return {
     end,
   },
   {
-    "ellisonleao/gruvbox.nvim",
-    enabled = false,
-    lazy = false,
-    priority = 1000,
-    config = function()
-      vim.cmd("colorscheme gruvbox")
-    end,
-    opts = ...,
-  },
-  {
     "blazkowolf/gruber-darker.nvim",
     enabled = false,
     config = function()
@@ -54,9 +44,20 @@ return {
   },
   {
     "savq/melange-nvim",
-    enabled = true,
+    enabled = false,
     config = function()
       vim.cmd("colorscheme melange")
+    end,
+    lazy = false,
+    priority = 1000,
+    opts = {},
+  },
+  {
+    "rose-pine/neovim",
+    name = "rose-pine",
+    enabled = true,
+    config = function()
+      vim.cmd("colorscheme rose-pine")
     end,
     lazy = false,
     priority = 1000,

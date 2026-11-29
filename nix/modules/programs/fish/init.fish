@@ -46,7 +46,7 @@ if type -q mise
     mise activate fish | source
 end
 
-# Source secrets if they exist
-if test -f ~/.nelly_secrets.fish
-    source ~/.nelly_secrets.fish
+
+if type -q fzf
+    source "$HOME/.config/fzf/themes/noctalia.fish"
 end

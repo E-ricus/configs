@@ -27,12 +27,12 @@
         # ── Theme ──────────────────────────────────────────────────────
         theme = {
           mode = "dark";
-          source = "community";
-          builtin = "Kanagawa";
-          community_palette = "Matecito";
+          source = "builtin";
+          builtin = "Rosé Pine";
+          community_palette = "Osaka jade";
           wallpaper_scheme = "m3-content";
-          templates.builtin_ids = ["gtk3" "gtk4" "ghostty" "luciole"];
-          templates.community_ids = ["opencode" "starship"];
+          templates.builtin_ids = ["gtk3" "gtk4" "ghostty" "luciole" "umbriel"];
+          templates.community_ids = ["opencode" "bat" "fzf"];
         };
 
         # ── Global shell behavior ──────────────────────────────────────
@@ -192,21 +192,21 @@
             lock = {
               enabled = true;
               timeout = 300;
-              command = "noctalia:session lock";
+              action = "lock";
             };
             screen-off = {
               enabled = true;
               timeout = 600;
+              action = "command";
               command = "${umbriel} msg dpms-off";
               resume_command = "${umbriel} msg dpms-on";
             };
             suspend = {
               enabled = true;
               timeout = 1800;
+              action = "command";
               command = "${powerAwareSuspend}";
-              # We lock via the lock behavior above; powerAwareSuspend handles
-              # the suspend/hibernate decision itself.
-              lock_before_suspend = true;
+              # Noctalia's logind integration locks before the requested sleep.
             };
           };
         };
