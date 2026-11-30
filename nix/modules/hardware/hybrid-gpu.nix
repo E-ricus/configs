@@ -1,5 +1,4 @@
 # AMD iGPU + NVIDIA dGPU PRIME offload configuration.
-# This aspect is host-specific — bus IDs are set in the host aspect.
 {...}: {
   flake.modules.nixos.hybrid-gpu = {
     pkgs,
@@ -33,7 +32,7 @@
     };
 
     environment.systemPackages = with pkgs; [
-      nvtopPackages.full
+      nvtop
       lshw
       pciutils
       (pkgs.writeShellScriptBin "nvidia-check" ''
