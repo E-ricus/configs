@@ -10,6 +10,7 @@
     "lanzaboote": "github:nix-community/lanzaboote",
     "llm-agents": "github:numtide/llm-agents.nix",
     "luciole": "github:noctalia-dev/luciole",
+    "nix-index-database": "github:nix-community/nix-index-database",
     "nixpkgs": "github:nixos/nixpkgs/nixos-unstable",
     "tack": "github:manic-systems/tack",
     "umbriel": "github:noctalia-dev/umbriel"
@@ -107,6 +108,15 @@
     "rev": "0c276c85a07aad54c3bae41800bb303b201f97b0",
     "narHash": "sha256-8qRaWb6zlTNtE8VqUDfF4P7pDaUX28mzwXPzgXFaDt4=",
     "lastModified": 1796349746,
+    "public": true
+  },
+  "nix-index-database": {
+    "type": "github",
+    "owner": "nix-community",
+    "repo": "nix-index-database",
+    "rev": "dc814325a5da6712f1eaa5f99cfa5f9ce4aa3cb5",
+    "narHash": "sha256-Qe8pt4CGwko+PM9q69RPUXo2SzxUH7IRA0hUMj6rzn4=",
+    "lastModified": 1796022594,
     "public": true
   },
   "nixpkgs": {

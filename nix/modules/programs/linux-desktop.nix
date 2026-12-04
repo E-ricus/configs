@@ -79,6 +79,17 @@
     programs.localsend = {
       enable = true;
       openFirewall = true;
+      # The pinned Flutter wrapper quotes its zlib path literally. Supply a
+      # working path outside that wrapper until the upstream package is fixed.
+      package = pkgs.symlinkJoin {
+        name = "localsend-with-zlib";
+        paths = [pkgs.localsend];
+        nativeBuildInputs = [pkgs.makeWrapper];
+        postBuild = ''
+          wrapProgram "$out/bin/localsend_app" \
+            --prefix LD_LIBRARY_PATH : "${pkgs.lib.makeLibraryPath [pkgs.zlib]}"
+        '';
+      };
     };
   };
 }

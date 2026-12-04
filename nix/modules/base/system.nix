@@ -2,6 +2,8 @@
 # Included by all Linux hosts.
 {inputs, ...}: {
   flake.modules.nixos.base-system = {pkgs, ...}: {
+    imports = [inputs.nix-index-database.nixosModules.nix-index];
+
     # Networking
     networking.networkmanager.enable = true;
 
@@ -18,10 +20,8 @@
       ];
     };
 
-    # Disable command-not-found (prevents database errors with flakes)
-    programs.command-not-found.enable = false;
+    # Use the prebuilt nix-index database for missing-command suggestions.
     programs.nix-index = {
-      enable = true;
       enableFishIntegration = true;
       enableZshIntegration = true;
     };

@@ -41,7 +41,7 @@ prepare_source() {
 }
 
 run_disko() {
-    local hostname="$1" flake devices device script confirmation
+    local hostname="$1" flake devices device destroy_script format_script mount_script confirmation
     if mountpoint -q /mnt; then
         log_error "/mnt is already mounted. Unmount it before running Disko."
         exit 1
@@ -63,20 +63,33 @@ run_disko() {
             exit 1
         fi
     done <<< "$devices"
-    log_info "Building the pinned Disko script before partitioning..."
-    script="$(nix "${NIX_FLAGS[@]}" build --no-link --print-out-paths \
-        "$flake#nixosConfigurations.$hostname.config.system.build.diskoScript")"
+    log_info "Building the pinned Disko scripts before partitioning..."
+    destroy_script="$(nix "${NIX_FLAGS[@]}" build --no-link --print-out-paths \
+        "$flake#nixosConfigurations.$hostname.config.system.build.destroyScript")"
+    format_script="$(nix "${NIX_FLAGS[@]}" build --no-link --print-out-paths \
+        "$flake#nixosConfigurations.$hostname.config.system.build.formatScript")"
+    mount_script="$(nix "${NIX_FLAGS[@]}" build --no-link --print-out-paths \
+        "$flake#nixosConfigurations.$hostname.config.system.build.mountScript")"
 
     log_warning "This will ERASE ALL DATA on the following disks and mount the result at /mnt."
     while IFS= read -r device; do
         lsblk -o NAME,SIZE,MODEL,FSTYPE,MOUNTPOINTS "$device"
-        read -r -p "Type the full device path ($device) to continue: " confirmation
+        read -r -p "Type the full device path ($device) to continue: " confirmation < /dev/tty
         if [ "$confirmation" != "$device" ]; then
             log_info "Disko cancelled."
             exit 1
         fi
     done <<< "$devices"
-    "$script"
+    # Disko's format script can reuse a filesystem signature at the start of
+    # a newly created partition. In our GPT layout the ESP starts at 1 MiB;
+    # clear the first 16 MiB after deactivation so an old ESP cannot be reused.
+    # This is not a secure erase and is specific to the shared Disko layout.
+    "$destroy_script"
+    while IFS= read -r device; do
+        dd if=/dev/zero of="$device" bs=1M count=16 conv=fsync status=none
+    done <<< "$devices"
+    "$format_script"
+    "$mount_script"
 
     if [ -e "$CONFIGS_DIR" ]; then
         log_error "Refusing to overwrite existing $CONFIGS_DIR."
@@ -85,7 +98,7 @@ run_disko() {
     mkdir -p "$(dirname "$CONFIGS_DIR")"
     cp -a "$TEMP_CONFIGS" "$CONFIGS_DIR"
 
-    log_warning "If using a Btrfs swapfile for hibernation, check its resume_offset before rebooting."
+    log_warning "Set the Btrfs swapfile resume_offset before attempting hibernation."
     log_success "Disko complete; configs copied to $CONFIGS_DIR."
 }
 
