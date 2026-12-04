@@ -4,7 +4,7 @@
     config,
     ...
   }: {
-    home.packages = [pkgs.librewolf-bin pkgs.brave];
+    home.packages = [pkgs.ladybird pkgs.brave];
     programs.firefox = {
       enable = true;
       configPath = "${config.xdg.configHome}/mozilla/firefox";

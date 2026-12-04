@@ -27,6 +27,11 @@ local servers = {
   zls = {},
   ols = {},
   gleam = {},
+  roc = {
+    cmd = { "roc", "experimental-lsp" },
+    filetypes = { "roc" },
+    root_markers = { "main.roc", ".git" },
+  },
   lua_ls = {},
   elixirls = {},
   hls = { filetypes = { "haskell", "lhaskell", "cabal" } },
