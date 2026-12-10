@@ -96,8 +96,8 @@
     in
       acc
       // {
-        "Mod+${key}" = "workspace-switch ${workspace}";
-        "Mod+Shift+${key}" = "column-move-to-workspace ${workspace}";
+          "Mod+${key}" = "workspace-switch --index ${workspace}";
+          "Mod+Shift+${key}" = "column-move-to-workspace --index ${workspace}";
       }) {} (lib.range 1 10);
   in {
     imports = [inputs.umbriel.homeModules.default];
