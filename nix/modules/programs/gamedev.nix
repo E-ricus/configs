@@ -1,9 +1,5 @@
-# Aseprite — pixel art editor with XWayland scaling defaults.
-# Aseprite has no native Wayland backend (only X11 via laf), so it runs
-# through xwayland-satellite. This aspect seeds ~/.config/aseprite/aseprite.ini
-# with correct screen/UI scale on first install so it's usable out of the box.
 {...}: {
-  flake.modules.homeManager.aseprite = {
+  flake.modules.homeManager.gamedev = {
     osConfig,
     pkgs,
     lib,
@@ -19,7 +15,7 @@
       then floored + 1
       else floored;
   in {
-    home.packages = [pkgs.aseprite];
+    home.packages = [pkgs.aseprite pkgs.godot pkgs.blender];
 
     # Seed aseprite preferences on first install so the UI
     # is correctly scaled without manual configuration.

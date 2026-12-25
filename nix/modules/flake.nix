@@ -9,7 +9,16 @@
   moduleLocation,
   config,
   ...
-}: {
+}: let
+  # Aseprite's Skia m124 uses an F16C builtin that Clang 23 no longer exposes.
+  # Build that dependency with the previous LLVM toolchain until Skia is fixed.
+  # TODO: Remove when fixed
+  skiaAsepriteClangCompat = final: prev: {
+    skia-aseprite = prev.skia-aseprite.override {
+      clangStdenv = prev.llvmPackages_22.stdenv;
+    };
+  };
+in {
   # Systems for perSystem outputs
   config.systems = ["x86_64-linux" "aarch64-linux" "aarch64-darwin" "x86_64-darwin"];
 
@@ -17,6 +26,7 @@
     _module.args.pkgs = import inputs.nixpkgs {
       inherit system;
       config.allowUnfree = true;
+      overlays = [skiaAsepriteClangCompat];
     };
   };
 
@@ -48,12 +58,14 @@
     config = {
       system.stateVersion = "25.11";
       nixpkgs.config.allowUnfree = true;
+      nixpkgs.overlays = [skiaAsepriteClangCompat];
       home-manager.sharedModules = [config.flake.modules.homeManager.defaults];
     };
   };
 
   config.flake.modules.homeManager.defaults = {
     nixpkgs.config.allowUnfree = true;
+    nixpkgs.overlays = [skiaAsepriteClangCompat];
     home.stateVersion = "25.11";
     programs.home-manager.enable = true;
   };

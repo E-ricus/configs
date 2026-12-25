@@ -68,9 +68,6 @@ url = "gh:manic-systems/tack"
 [inputs.NixVirt]
 url = "https://flakehub.com/f/AshleyYakeley/NixVirt/*.tar.gz"
 
-[inputs.claude-desktop]
-url = "gh:aaddrick/claude-desktop-debian"
-
 [inputs.disko]
 url = "gh:nix-community/disko"
 

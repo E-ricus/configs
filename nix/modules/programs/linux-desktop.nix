@@ -1,7 +1,11 @@
 # Linux desktop utilities — file managers, media players, etc.
-{config, inputs, ...}: {
+{
+  config,
+  inputs,
+  ...
+}: {
   flake.modules.homeManager.linux-desktop = {pkgs, ...}: let
-    # Apps that self-register URL schemes (Claude Desktop, nelly-connector)
+    # Apps that self-register URL schemes
     # drop a .desktop into ~/.local/share/applications but never refresh that
     # directory's mimeinfo.cache. GIO builds its scheme->app map from that
     # cache, so until it is rebuilt g_app_info_get_all_for_type() returns

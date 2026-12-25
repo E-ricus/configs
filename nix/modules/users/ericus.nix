@@ -43,8 +43,8 @@ in {
         alacritty
         theming
         browsers
-        aseprite
         chat
+        gamedev
       ];
 
       home.username = "ericus";

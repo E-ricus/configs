@@ -113,5 +113,3 @@ if [[ -d "$HOME/.zfuncs" ]]; then
         source $funcfile
     done
 fi
-
-[ -f ~/.nelly_secrets ] && source ~/.nelly_secrets
