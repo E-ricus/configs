@@ -80,9 +80,6 @@ url = "gh:nix-community/home-manager"
 [inputs.import-tree]
 url = "gh:vic/import-tree"
 
-[inputs.jj-starship]
-url = "gh:dmmulroy/jj-starship"
-
 [inputs.lanzaboote]
 url = "gh:nix-community/lanzaboote"
 
