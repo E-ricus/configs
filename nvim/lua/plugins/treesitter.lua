@@ -24,20 +24,9 @@ return {
       })
     end,
     config = function()
-      vim.api.nvim_create_autocmd("User", {
-        pattern = "TSUpdate",
-        callback = function()
-          local parsers = require("nvim-treesitter.parsers")
-          parsers.c3.install_info.revision = nil
-          parsers.c3.install_info.branch = "main"
-          parsers.c3.install_info.queries = "queries"
-        end,
-        desc = "Track upstream tree-sitter-c3 main + queries",
-      })
-
       require("nvim-treesitter.install").install({
         "c",
-        "c3",
+        -- C3 installed it in the plugin
         "go",
         "lua",
         "python",

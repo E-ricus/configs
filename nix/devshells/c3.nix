@@ -13,32 +13,36 @@
   }:
     flake-utils.lib.eachDefaultSystem (system: let
       pkgs = nixpkgs.legacyPackages.${system};
-      c3c = pkgs.c3c.overrideAttrs (old: {
-        version = "0.8.1";
+      c3ls = pkgs.stdenv.mkDerivation {
+        pname = "c3ls";
+        version = "1.4.18"; # drop the "v" prefix by convention
         src = pkgs.fetchFromGitHub {
           owner = "c3lang";
-          repo = "c3c";
-          tag = "v0.8.1";
-          hash = "sha256-HPPeedpbEgG6Zx6a+eV8CBO3rxMXMstLa4kx2NkNYnM=";
+          repo = "c3ls";
+          # Main goes with c3 main
+          rev = "v1.4.18";
+          hash = "sha256-hw7sfbVm/svJ/yVuON5Nb8m4dwp923JmfYiVcSxQ+5k=";
         };
-      });
-      # Main not working correctly yet.
-      c3lsp = pkgs.buildGoModule {
-        pname = "c3lsp";
-        version = "0.5.0-dev";
-        src = pkgs.fetchFromGitHub {
-          owner = "pherrymason";
-          repo = "c3-lsp";
-          rev = "7a2b452662f708e21b0a1a19cc31475b97560a33";
-          hash = "sha256-LRVrA5zlnNP9xmfoDGC4O5dIjBv23jW2thnHV4XlZ8I=";
-        };
-        sourceRoot = "source/server";
-        vendorHash = "sha256-hOnY4gcnVeB5HcJja5WPK7vH2YJwxB3JkbHKJ5KQOg4=";
-        postInstall = ''
-          mv $out/bin/lsp $out/bin/c3lsp
+
+        nativeBuildInputs = [pkgs.c3c];
+
+        buildPhase = ''
+          runHook preBuild
+          export HOME="$TMPDIR"          # c3c wants a writable cache dir
+          c3c build -O2
+          runHook postBuild
         '';
+
+        installPhase = ''
+          runHook preInstall
+          mkdir -p "$out/bin"
+          cp build/c3ls "$out/bin/"
+          runHook postInstall
+        '';
+
+        meta.mainProgram = "c3ls";
       };
-      tools = [c3c pkgs.c3-lsp];
+      tools = [pkgs.c3c c3ls];
       raylibDeps = with pkgs; [
         libGL
         libx11
@@ -50,25 +54,10 @@
       ];
     in {
       devShells.default = pkgs.mkShell {
-        buildInputs = tools ++ raylibDeps;
+        packages = tools ++ raylibDeps;
 
         shellHook = ''
           export LD_LIBRARY_PATH="${pkgs.lib.makeLibraryPath raylibDeps}:$LD_LIBRARY_PATH"
-
-          cat > c3lsp.json << EOF
-          {
-            "C3": {
-              "version": "${c3c.version}",
-              "path": "${c3c}/bin/c3c",
-              "stdlib-path": "${c3c}/lib/c3"
-            },
-            "Diagnostics": {
-              "enabled": true,
-              "delay": 100
-            }
-          }
-          EOF
-
           echo "C3 with x11 libs loaded for raylib"
         '';
       };

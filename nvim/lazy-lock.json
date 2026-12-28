@@ -26,6 +26,7 @@
   "neogit": { "branch": "master", "commit": "cb3e8f74556f816341d5f4525aad596d228d52bd" },
   "nightfox.nvim": { "branch": "main", "commit": "4dacd3f0185a2227bdf3b6c0975a8f0bf87cac9a" },
   "no-neck-pain.nvim": { "branch": "main", "commit": "196f6a32c725e1d188f56ee6654b2edfe4120da5" },
+  "nvim-c3": { "branch": "main", "commit": "32ef85fa3ed818ff60557b73cf4dac337a06efc5" },
   "nvim-lspconfig": { "branch": "master", "commit": "d74c816c4917a3b752adb68b24f82c3900088705" },
   "nvim-metals": { "branch": "main", "commit": "6b63c1c43613bcd5434cc01b0425fe0b5c02ba7f" },
   "nvim-treesitter": { "branch": "main", "commit": "46378f2964dad5cbbfb2f35a6035561f782f4e30" },

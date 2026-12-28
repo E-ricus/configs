@@ -23,9 +23,4 @@
       ols
     ];
   };
-
-  # Sub-aspect for package managers (opt-in per host)
-  flake.modules.homeManager.langs-package-managers = {pkgs, ...}: {
-    home.packages = [pkgs.pixi];
-  };
 }

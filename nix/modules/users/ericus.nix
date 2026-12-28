@@ -30,8 +30,6 @@ in {
         nvim
         gram
         langs
-        langs-package-managers
-        c3
         llms
         starship
         fish
