@@ -7,7 +7,7 @@
       enableNushellIntegration = true;
       enableFishIntegration = true;
       nix-direnv.enable = true;
-      config.whitelist.prefix = ["~/code/" "~/Projects"];
+      config.whitelist.prefix = ["~/code/" "~/Projects" "~/games"];
     };
   };
 }

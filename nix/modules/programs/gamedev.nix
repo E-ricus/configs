@@ -36,7 +36,7 @@
       then floored + 1
       else floored;
   in {
-    home.packages = [aseprite pkgs.godot pkgs.blender];
+    home.packages = [aseprite pkgs.godot_4_8 pkgs.blender];
 
     # Seed aseprite preferences on first install so the UI
     # is correctly scaled without manual configuration.
