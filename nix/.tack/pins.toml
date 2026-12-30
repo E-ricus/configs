@@ -64,6 +64,7 @@ url = "gh:nixos/nixpkgs/nixos-unstable"
 
 [inputs.tack]
 url = "gh:manic-systems/tack"
+exclude_follow = ["nixpkgs"]
 
 [inputs.NixVirt]
 url = "https://flakehub.com/f/AshleyYakeley/NixVirt/*.tar.gz"
@@ -82,16 +83,23 @@ url = "gh:vic/import-tree"
 
 [inputs.lanzaboote]
 url = "gh:nix-community/lanzaboote"
-
+exclude_follow = ["nixpkgs"]
 
 [inputs.llm-agents]
 url = "gh:numtide/llm-agents.nix"
+exclude_follow = ["nixpkgs"]
 
 [inputs.luciole]
-url = "gh:noctalia-dev/luciole"
+url = "gh:noctalia-dev/luciole/cachix"
+exclude_follow = ["nixpkgs"]
+
+[inputs.ncro]
+url = "gh:manic-systems/ncro"
+exclude_follow = ["nixpkgs"]
 
 [inputs.umbriel]
-url = "gh:noctalia-dev/umbriel"
+url = "gh:noctalia-dev/umbriel/cachix"
+exclude_follow = ["nixpkgs"]
 
 [inputs.nix-index-database]
 url = "gh:nix-community/nix-index-database"

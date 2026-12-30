@@ -1,8 +1,11 @@
 # Base system configuration — networking, nix settings, garbage collection.
 # Included by all Linux hosts.
 {inputs, ...}: {
-  flake.modules.nixos.base-system = {pkgs, ...}: {
-    imports = [inputs.nix-index-database.nixosModules.nix-index];
+  flake.modules.nixos.base-system = {pkgs, lib, ...}: {
+    imports = [
+      inputs.nix-index-database.nixosModules.nix-index
+      inputs.ncro.nixosModules.ncro
+    ];
 
     # Networking
     networking.networkmanager.enable = true;
@@ -14,9 +17,40 @@
       # Allow this user to set substituters/keys via CLI flags.
       trusted-users = ["root" "ericus"];
 
-      extra-substituters = ["https://cache.manic.systems"];
-      extra-trusted-public-keys = [
-        "cache.manic.systems-1:s6OZanN8Us8vRi0jVivP3qlMn0cYHBjBALKrNe5nH8s="
+      # Local Nix binary cache proxy.
+      substituters = lib.mkForce ["http://localhost:8081"];
+      narinfo-cache-positive-ttl = 0;
+    };
+
+    services.ncro = {
+      enable = true;
+      port = 8081;
+      settings.upstreams = [
+        {
+          url = "https://cache.nixos.org";
+          priority = 10;
+          public_key = "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=";
+        }
+        {
+          url = "https://cache.manic.systems";
+          priority = 20;
+          public_key = "cache.manic.systems-1:s6OZanN8Us8vRi0jVivP3qlMn0cYHBjBALKrNe5nH8s=";
+        }
+        {
+          url = "https://noctalia.cachix.org";
+          priority = 20;
+          public_key = "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4=";
+        }
+        {
+          url = "https://cache.numtide.com";
+          priority = 20;
+          public_key = "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g=";
+        }
+        {
+          url = "https://nix-community.cachix.org";
+          priority = 20;
+          public_key = "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs=";
+        }
       ];
     };
 
