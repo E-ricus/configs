@@ -11,6 +11,7 @@
     "luciole": "github:noctalia-dev/luciole",
     "nix-index-database": "github:nix-community/nix-index-database",
     "nixpkgs": "github:nixos/nixpkgs/nixos-unstable",
+    "raddebugger": "github:EpicGames/raddebugger",
     "tack": "github:manic-systems/tack",
     "umbriel": "github:noctalia-dev/umbriel"
   },
@@ -116,6 +117,19 @@
     "rev": "cdaea047fcab9e534ffff5011e32872ec500665d",
     "narHash": "sha256-2rvXFYkA23euPm2t5DRYd3QPDFRqZ29gRciOCJCUpuU=",
     "lastModified": 1798133650,
+    "public": true
+  },
+  "raddebugger": {
+    "type": "github",
+    "owner": "EpicGames",
+    "repo": "raddebugger",
+    "rev": "d33d0a496648feb97f7fcfcdb75ea2b8be0d61be",
+    "narHash": "sha256-uC3PjxgEe/XrVn73+q2SOQElQ+C6i62ybBXhyegfjlc=",
+    "lastModified": 1797619858,
+    "archive": {
+      "hash": "sha256-onUiG+NktZjRkddxl7OKEvfdTNrecUoUJhGinhtPFQ8=",
+      "outHash": "sha256-kIkJe4sjWTYxLernMI5egRhM5sorkqrURs/dtAi1Vt0="
+    },
     "public": true
   },
   "tack": {

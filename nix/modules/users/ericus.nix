@@ -43,6 +43,7 @@ in {
         browsers
         chat
         gamedev
+        raddebugger
       ];
 
       home.username = "ericus";

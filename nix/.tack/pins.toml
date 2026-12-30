@@ -95,3 +95,7 @@ url = "gh:noctalia-dev/umbriel"
 
 [inputs.nix-index-database]
 url = "gh:nix-community/nix-index-database"
+
+[inputs.raddebugger]
+url = "github:EpicGames/raddebugger"
+type = "fetch"
