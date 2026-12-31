@@ -99,6 +99,21 @@ nob    # build without switching
 ngc    # collect old generations
 ```
 
+The  `bootstrap/install` pass these options when
+building. Keep passing them on a fresh install or when rebuilding from a
+generation that predates the local `ncro` binary-cache proxy:
+
+Reminder to my self, if a system had a version before this, pass this options before building againg
+
+```bash
+--option extra-substituters https://cache.numtide.com \
+--option extra-trusted-public-keys 'niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g='
+```
+
+They let Nix substitute packages with build-time network fetches from `cache.numtide.com`. Once the generation that
+enables `ncro` is active, `localhost:8081` proxies that cache and a plain
+rebuild can also work, but passing these options remains safe.
+
 Tack pins and rebuild. Manually:
 
 ```bash
@@ -107,7 +122,9 @@ tack look                 # preview updates
 tack update               # update all pins (or name a pin)
 tack tree                 # inspect locked inputs
 tack dedup                # inspect duplicate inputs
-sudo nixos-rebuild switch --flake .#$(hostname)
+sudo nixos-rebuild switch --flake .#$(hostname) \
+  --option extra-substituters https://cache.numtide.com \
+  --option extra-trusted-public-keys 'niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g='
 ```
 
 Tack manages the pins; `nix flake update` does not update them.

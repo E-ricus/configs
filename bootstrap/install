@@ -13,7 +13,15 @@ fi
 TARGET_USER="ericus"
 CONFIGS_REPO="https://github.com/e-ricus/configs.git"
 CONFIGS_DIR="/mnt/home/$TARGET_USER/configs"
-NIX_FLAGS=(--extra-experimental-features "nix-command flakes")
+# Some derivations (e.g. herdr's zig deps) fetch sources at build time and
+# cannot run in the Nix sandbox. The local ncro proxy that serves these from
+# cache.numtide.com is only active after installation, so pass its upstream
+# directly for every build during bootstrap.
+NIX_CACHE_FLAGS=(
+    --option extra-substituters "https://cache.numtide.com"
+    --option extra-trusted-public-keys "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
+)
+NIX_FLAGS=(--extra-experimental-features "nix-command flakes" "${NIX_CACHE_FLAGS[@]}")
 TEMP_CONFIGS=""
 
 cleanup() {
@@ -110,7 +118,8 @@ run_nixos_install() {
     fi
     log_info "Installing $hostname from $CONFIGS_DIR/nix..."
     nixos-install --flake "$CONFIGS_DIR/nix#$hostname" \
-        --option experimental-features "nix-command flakes"
+        --option experimental-features "nix-command flakes" \
+        "${NIX_CACHE_FLAGS[@]}"
 }
 
 run_post_install() {
