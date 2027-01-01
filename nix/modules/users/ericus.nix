@@ -23,8 +23,7 @@ in {
     home-manager.users.ericus = {config, ...}: {
       imports = with homeManager; [
         tools
-        git
-        jujutsu
+        vcs
         direnv
         yazi
         nvim
